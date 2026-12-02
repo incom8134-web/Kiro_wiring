@@ -1,4 +1,4 @@
-# HAEBOT V2-B: 12 V 45 Ah EV 배터리 전원 시스템
+# HAEBOT EV 배터리 전원 시스템
 
 [English](README.md) | [한국어](README.ko.md)
 
@@ -7,21 +7,23 @@
 기계식 래칭 NC 비상정지 버튼 1개로 DC 접촉기 코일 전원을 차단하고, Matek I2C-INA-BM 모듈 1개로 배터리
 방전 전압과 전류를 측정합니다. 별도의 START/RESET 버튼, 보조 접점 유지 회로 또는 리셋 제어기는 없습니다.
 
+<p align="center">
+  <img src="exports/HAEBOT_EV_PHOTO_WIRING_01_KO.jpg" alt="전원 배선" width="900">
+</p>
+
 ## 배선도와 자료
 
 | 자료 | 용도 |
 |---|---|
 | [한국어 사진 배선 안내서 PDF - 3쪽](exports/HAEBOT_EV_PHOTO_WIRING_GUIDE_KO.pdf) | 실제 부품 사진과 색상별 전선, 비상정지 및 커넥터 상세 |
-| [1쪽: 전원 배선 이미지](exports/HAEBOT_EV_PHOTO_WIRING_01_KO.png) | 배터리부터 바퀴와 양쪽 팔까지의 전원 경로 |
-| [2쪽: 비상정지와 접촉기 이미지](exports/HAEBOT_EV_PHOTO_WIRING_02_KO.png) | 대형 주 전원 단자와 소형 코일 단자 구분 |
-| [3쪽: Matek / 어댑터 이미지](exports/HAEBOT_EV_PHOTO_WIRING_03_KO.png) | 5V/G/SDA/SCL과 서보 어댑터 연결 |
-| [사진 안내서 설명](photo-wiring/README.ko.md) | 사진 출처, 참고 그림 구분 및 미확인 사항 |
+| [1쪽: 전원 배선 이미지](exports/HAEBOT_EV_PHOTO_WIRING_01_KO.jpg) | 배터리부터 바퀴와 양쪽 팔까지의 전원 경로 |
+| [2쪽: 비상정지와 접촉기 이미지](exports/HAEBOT_EV_PHOTO_WIRING_02_KO.jpg) | 대형 주 전원 단자와 소형 코일 단자 구분 |
+| [3쪽: Matek / 어댑터 이미지](exports/HAEBOT_EV_PHOTO_WIRING_03_KO.jpg) | 5V/G/SDA/SCL과 서보 어댑터 연결 |
 | [한국어 배선 연결표](docs/wiring_connections.ko.md) | 전원·코일·USB·I2C 연결 ID와 경로 |
 | [한국어 블록도](exports/HAEBOT_EV_BLOCK_DIAGRAM_KO.pdf) | 전체 전원 및 제어 구조의 개요 |
 | [KiCad 10 프로젝트](kicad/HAEBOT_EV.kicad_pro) | 편집 가능한 전기 회로 원본 |
 | [전기 회로 PDF](exports/HAEBOT_EV_SCHEMATIC.pdf) | KiCad 전기 회로 출력본 (영문) |
-| [부품 목록](bom/README.md) | 모델과 선정/검증 상태 (영문) |
-| [검증 기록](docs/verification_report.md) | 실제 수행한 검사와 남은 하드웨어 확인 사항 (영문) |
+| [자재명세서 (xlsx)](bom/해보트_EV_자재명세서_20261127_Sanjev.xlsx) | 22개 항목, 2,579,540원 |
 
 사진, 배선 위치, 부품 ID 및 전기적 수치는 영문판과 동일합니다. 사진 속 실제 인쇄 표기는 그대로 유지합니다.
 

@@ -1,0 +1,38 @@
+# Only kiro-wiring-2/ev-battery-haebot (and the shared symbol library it uses) is tracked.
+# Older designs and personal material stay on disk but out of git.
+/kiro-wiring/
+/kiro-wiring-2/anker-solix-battery-haebot/
+/kiro-wiring-2/archive/
+/kiro-wiring-2/exports/
+/kiro-wiring-2/README.md
+/battery/
+/3d_models/
+/images/
+/docs/
+/_local/
+/outputs/
+/Claude outputs/
+
+# Tool and agent folders
+.raftar/
+.uv-cache/
+konnect_*
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.cursorrules
+.claude/
+.cursor/
+
+# Generated, rebuild with tools/
+kiro-wiring-2/ev-battery-haebot/block-diagrams/*PHOTO_WIRING*.svg
+__pycache__/
+*.pyc
+
+# OS and KiCad backups
+.DS_Store
+Thumbs.db
+*-backups/
+*.kicad_prl
+fp-info-cache
+~$*

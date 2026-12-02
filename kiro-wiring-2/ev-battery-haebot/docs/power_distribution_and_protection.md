@@ -87,8 +87,7 @@ but 8 A peak is above the contact rating. Measure arm current before fixing F12 
 - This is a single-contactor prototype power cut, not a validated emergency-stop safety function. A welded main contact can prevent disconnection.
 - D1 is a functional placeholder for manufacturer-approved coil suppression. The former 1N4007 proposal is not approved for the unknown coil. Check existing internal suppression, polarity, current and release time before fitting; diode suppression may delay contact opening.
 
-The archived draft in `../archive/flat-v2-2026-11-12/` also contains an `ESTOP_OK` optocoupler input to the Jetson and
-a warning beacon. They are not part of Rev B and can be added later.
+An `ESTOP_OK` optocoupler input to the Jetson is not part of Rev B and can be added later.
 
 ## 7. Matek battery discharge monitor
 

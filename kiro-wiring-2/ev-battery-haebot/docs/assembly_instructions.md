@@ -26,7 +26,7 @@ polarity, main contact breaking rating and approved suppression before connectin
 10. U6 SDA/SCL -> Jetson GPIO/I2C interface only after header pins, bus, signal voltage/pull-ups and the actual
     INA228/INA238 variant/driver are confirmed. There is no validated Jetson pin-to-pin hookup yet.
 11. Keep J2 charger -> F2 -> battery side of SW1. Charge only with SW1 open; this charge path bypasses U6.
-12. Leave load fuses out and perform the bring-up checks in `verification_report.md`.
+12. Leave load fuses out and perform the bring-up checks listed in the README.
 
 ## Operation
 
