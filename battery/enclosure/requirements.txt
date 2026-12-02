@@ -1,3 +1,0 @@
-cadquery==2.8.0
-trimesh==5.2.2
-matplotlib>=3.8

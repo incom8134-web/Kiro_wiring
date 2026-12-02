@@ -1,7 +1,5 @@
-*.step -text
-*.stp -text
-*.3mf binary
-*.stl binary
-*.docx binary
-*.png binary
 *.kicad_sch -text
+*.png binary
+*.jpg binary
+*.pdf binary
+*.xlsx binary

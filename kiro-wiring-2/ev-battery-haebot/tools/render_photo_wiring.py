@@ -37,9 +37,12 @@ RED='#cb2537'; ORANGE='#d57800'; BLACK='#20272d'; GREEN='#168454'; BLUE='#2676bd
 pdfmetrics.registerFont(TTFont('Diagram','C:/Windows/Fonts/malgun.ttf'))
 pdfmetrics.registerFont(TTFont('DiagramBold','C:/Windows/Fonts/malgunbd.ttf'))
 
+REF_WIDTH={'contactor-user.png':4032,'jetson.png':1900,'project-reference-render.png':1920}
+
 def picture(d,name,x,y,w,h,crop=None):
     path=A/name; im=Image.open(path); iw,ih=im.size
-    crop=crop or (0,0,iw,ih); cx,cy,cw,ch=crop
+    k=iw/REF_WIDTH.get(name,iw)
+    crop=tuple(v*k for v in crop) if crop else (0,0,iw,ih); cx,cy,cw,ch=crop
     scale=min(w/cw,h/ch); vx=x+(w-cw*scale)/2;vy=y+(h-ch*scale)/2
     dx=vx-cx*scale;dy=vy-cy*scale
     clip='clip'+str(len(d.svg)); mime='image/png' if path.suffix=='.png' else 'image/jpeg'
@@ -90,7 +93,6 @@ def stop_icon(d,x,y):
 def finish(d):
     d.finish()
 
-# Sheet 1: big recognizable parts and the power harness.
 d=b.Drawing('HAEBOT_EV_PHOTO_WIRING_01')
 title(d,1,'1. Power harness - wheels + BOTH new 12 V arms','Selected battery: VOLTON 12 V 45 Ah lithium-ion. Red = battery/motion +; orange = 5 V +; black N = separate return to battery-negative bus.')
 picture(d,'battery.png',45,190,240,340,(35,175,390,520))
@@ -134,7 +136,6 @@ for idx,y in enumerate([250,535,820]):
     text(d,2040,y+225,['To 4 wheel servos (2 chains)','To new 12 V arm 1 servos','To new 12 V arm 2 servos'][idx],18)
     n(d,2315,y+170)
 
-# Always-on electronics stay before K1.
 fuse(d,1110,675,'F3 5 A',130);wire(d,[(1040,702),(1110,702)])
 wire(d,[(1240,702),(1340,702)])
 picture(d,'jetson.png',1340,580,330,265)
@@ -144,7 +145,6 @@ text(d,1335,940,'DC jack 5.5 x 2.5 mm - centre +',19,maxw=330)
 text(d,1335,970,'Stays powered after E-stop',19,True,GREEN,maxw=330)
 n(d,1690,850)
 
-# Coil feed is one NC mushroom; no reset module.
 fuse(d,870,755,'F5 2 A*',130);wire(d,[(1040,782),(1000,782)],GREEN)
 wire(d,[(870,782),(835,782),(835,850)],GREEN)
 stop_icon(d,680,840)
@@ -168,14 +168,12 @@ wire(d,[(1860,1150),(1910,1150)],ORANGE)
 d.box(1910,1100,420,165,'HUBS / MONITOR 5 V',['Existing USB hub + optional second hub','U6 small 5V pin needs regulated 5 V','Detailed monitor wiring: sheet 3'],ORANGE,'#fff9ee')
 n(d,1160,1245);n(d,1560,1245);n(d,2290,1265)
 
-# Labelled star references keep the photograph layout uncluttered.
 wire(d,[(170,535),(170,1385),(2290,1385)],BLACK)
 text(d,230,1375,'N = BATTERY-NEGATIVE STAR BUS: one separate black wire from every device/converter return.',23,True,BLACK)
 text(d,45,1435,'E-STOP PRESSED: wheels + both arms OFF. Jetson, hubs and monitor ON. Twist-release restores motor power immediately.',23,True,RED,maxw=2290)
 text(d,45,1470,'Pictures show component appearance. Battery current limits, regulator model and actual terminal polarity are not inferred from appearance.',19,maxw=2290)
 footer(d);finish(d)
 
-# Sheet 2: exact circuit logic, photographed stud groups and NC behaviour.
 d=b.Drawing('HAEBOT_EV_PHOTO_WIRING_02')
 title(d,2,'2. E-stop + contactor - what connects where','One NC mechanically latching mushroom; no START button, auxiliary holding loop or reset controller.')
 picture(d,'contactor-user.png',60,210,1000,650,(1150,80,1700,2050))
@@ -217,7 +215,6 @@ text(d,1160,1280,'A 500 A label alone does not establish DC breaking capability.
 text(d,1160,1325,'A welded K1 contact can defeat this single-contactor power cut.',23,True,RED)
 footer(d);finish(d)
 
-# Sheet 3: monitor and servo-board reference connectors.
 d=b.Drawing('HAEBOT_EV_PHOTO_WIRING_03')
 title(d,3,'3. Matek + servo adapter connection close-ups','Photographs identify the connectors. The monitor is I2C, not USB. Actual Jetson header pins / pull-ups / driver remain unverified.')
 picture(d,'matek.jpg',60,230,1160,465)
@@ -253,7 +250,7 @@ text(d,1820,1075,'USB-C: data from hub',21)
 text(d,1820,1115,'White connectors: servo bus',21)
 text(d,1820,1170,'Verify actual board type',22,True,RED)
 text(d,1820,1210,'and terminal markings.',22,True,RED)
-text(d,65,1450,'Photo sources and unresolved hardware details are listed in photo-wiring/README.md. Charging remains a separate inlet before SW1.',19)
+text(d,65,1450,'Photo sources and unresolved hardware details are listed in photo-wiring/assets/sources.json. Charging remains a separate inlet before SW1.',19)
 footer(d);finish(d)
 
 writer=PdfWriter()

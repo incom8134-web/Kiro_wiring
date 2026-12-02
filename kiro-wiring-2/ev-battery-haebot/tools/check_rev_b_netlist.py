@@ -42,7 +42,6 @@ def contains(net,*pins):
 def has_refs(net,refs):
     assert set(refs)<={r for r,p in nets[net]},f'{net}: expected {refs}'
 
-# Semantic functional port names are deliberate: no invented hardware pad numbering.
 contains('BATT_SW',('U6','BAT'))
 has_refs('BATT_SW',['SW1'])
 contains('BATT_MON',('U6','LOAD'))
